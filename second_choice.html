@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lost & Found</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Prompt',sans-serif;
+}
+
+body{
+background:#f5f7fb;
+color:#333;
+}
+
+header{
+background:white;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#2563eb;
+}
+
+nav a{
+text-decoration:none;
+margin-left:30px;
+color:#444;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#2563eb;
+}
+
+.hero{
+
+min-height:85vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:60px 8%;
+
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+
+color:white;
+
+}
+
+.hero-content{
+
+max-width:700px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+.hero p{
+
+font-size:20px;
+
+margin-bottom:40px;
+
+opacity:.9;
+
+}
+
+.search-box{
+
+background:white;
+
+padding:12px;
+
+border-radius:50px;
+
+display:flex;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+}
+
+.search-box input{
+
+flex:1;
+
+border:none;
+
+outline:none;
+
+padding:15px;
+
+font-size:17px;
+
+border-radius:50px;
+
+}
+
+.search-box button{
+
+background:#2563eb;
+
+color:white;
+
+border:none;
+
+padding:15px 35px;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+.search-box button:hover{
+
+background:#1d4ed8;
+
+}
+
+.buttons{
+
+margin-top:30px;
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+}
+
+.btn{
+
+padding:15px 30px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+.btn-primary{
+
+background:white;
+
+color:#2563eb;
+
+}
+
+.btn-secondary{
+
+border:2px solid white;
+
+color:white;
+
+}
+
+.btn:hover{
+
+transform:translateY(-3px);
+
+}
+
+.section{
+
+padding:70px 8%;
+
+}
+
+.section h2{
+
+font-size:35px;
+
+margin-bottom:30px;
+
+text-align:center;
+
+}
+
+.categories{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+gap:20px;
+
+}
+
+.category{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.category:hover{
+
+transform:translateY(-8px);
+
+}
+
+.category span{
+
+font-size:55px;
+
+display:block;
+
+margin-bottom:10px;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+margin-top:40px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+.card-body{
+
+padding:20px;
+
+}
+
+.card-body h3{
+
+margin-bottom:10px;
+
+}
+
+.info{
+
+color:#666;
+
+margin:8px 0;
+
+}
+
+.card button{
+
+margin-top:15px;
+
+width:100%;
+
+padding:13px;
+
+border:none;
+
+background:#2563eb;
+
+color:white;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:16px;
+
+}
+
+.steps{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+margin-top:40px;
+
+}
+
+.step{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.step h3{
+
+margin:15px 0;
+
+}
+
+footer{
+
+background:#111827;
+
+color:white;
+
+padding:30px;
+
+text-align:center;
+
+margin-top:60px;
+
+}
+
+@media(max-width:768px){
+
+header{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+.search-box{
+
+flex-direction:column;
+
+border-radius:20px;
+
+}
+
+.search-box button{
+
+margin-top:10px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🔍 Lost & Found</div>
+
+<nav>
+
+<a href="#">หน้าแรก</a>
+
+<a href="#">ค้นหา</a>
+
+<a href="#">แจ้งพบของ</a>
+
+<a href="#">เข้าสู่ระบบ</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>ค้นหาของที่หายของคุณ</h1>
+
+<p>ช่วยกันคืนของให้เจ้าของอย่างง่ายดาย</p>
+
+<div class="search-box">
+
+<input type="text" placeholder="ค้นหา เช่น กระเป๋า โทรศัพท์ กุญแจ">
+
+<button onclick="searchItem()">ค้นหา</button>
+
+</div>
+
+<div class="buttons">
+
+<a href="#" class="btn btn-primary">🔍 ค้นหาของ</a>
+
+<a href="#" class="btn btn-secondary">➕ แจ้งพบของ</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>หมวดหมู่</h2>
+
+<div class="categories">
+
+<div class="category">
+
+<span>👜</span>
+
+กระเป๋า
+
+</div>
+
+<div class="category">
+
+<span>🔑</span>
+
+กุญแจ
+
+</div>
+
+<div class="category">
+
+<span>💳</span>
+
+บัตร
+
+</div>
+
+<div class="category">
+    <span>📱</span>
+    อุปกรณ์อิเล็กทรอนิกส์
+</div>
+
+<div class="category">
+
+<span>⌚</span>
+
+นาฬิกา
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>ของที่พบล่าสุด</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://picsum.photos/400/300?1">
+
+<div class="card-body">
+
+<h3>กระเป๋า Adidas</h3>
+
+<p class="info">📍 อาคารเรียน A</p>
+
+<p class="info">📅 12 มิ.ย. 2026</p>
+
+<button>ดูรายละเอียด</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/400/300?2">
+
+<div class="card-body">
+
+<h3>iPhone 15 สีดำ</h3>
+
+<p class="info">📍 โรงอาหาร</p>
+
+<p class="info">📅 10 มิ.ย. 2026</p>
+
+<button>ดูรายละเอียด</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://picsum.photos/400/300?3">
+
+<div class="card-body">
+
+<h3>กุญแจ Honda</h3>
+
+<p class="info">📍 ลานจอดรถ</p>
+
+<p class="info">📅 8 มิ.ย. 2026</p>
+
+<button>ดูรายละเอียด</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>วิธีใช้งาน</h2>
+
+<div class="steps">
+
+<div class="step">
+
+<h1>1️⃣</h1>
+
+<h3>แจ้งพบของ</h3>
+
+<p>อัปโหลดรูป พร้อมระบุสถานที่พบและข้อมูลติดต่อ</p>
+
+</div>
+
+<div class="step">
+
+<h1>2️⃣</h1>
+
+<h3>ค้นหาของหาย</h3>
+
+<p>ค้นหาจากชื่อ สี ยี่ห้อ หรือสถานที่</p>
+
+</div>
+
+<div class="step">
+
+<h1>3️⃣</h1>
+
+<h3>นัดรับของ</h3>
+
+<p>ติดต่อผู้เก็บของและนัดรับคืนได้อย่างปลอดภัย</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Lost & Found | พัฒนาเพื่อช่วยคืนของให้เจ้าของ</p>
+
+</footer>
+
+<script>
+
+function searchItem(){
+
+const value=document.querySelector("input").value;
+
+if(value==""){
+
+alert("กรุณาพิมพ์สิ่งที่ต้องการค้นหา");
+
+return;
+
+}
+
+alert("ค้นหา : "+value);
+
+}
+
+</script>
+
+</body>
+
+</html>

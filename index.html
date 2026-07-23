@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found Platform</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --primary:#2196f3;
+    --secondary:#64b5f6;
+    --bg:#eef7ff;
+    --glass:rgba(255,255,255,.25);
+    --border:rgba(255,255,255,.35);
+}
+
+body{
+    background:linear-gradient(135deg,#d8efff,#f8fcff);
+    min-height:100vh;
+    color:#222;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.glass{
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 8px 32px rgba(31,38,135,.15);
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    padding:15px 0;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,.3);
+}
+
+.nav-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.nav-links button{
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+.nav-links button:hover{
+    color:var(--primary);
+}
+
+.page{
+    display:none;
+    animation:fade .5s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3rem;
+    color:var(--primary);
+}
+
+.hero p{
+    margin:20px 0;
+    color:#666;
+}
+
+.search-bar{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+    justify-content:center;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+}
+
+textarea{
+    resize:none;
+    min-height:120px;
+}
+
+.btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.section{
+    padding:60px 0;
+}
+
+.section-title{
+    margin-bottom:25px;
+    color:var(--primary);
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+}
+
+.category{
+    padding:25px;
+    text-align:center;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    overflow:hidden;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.form-box{
+    max-width:700px;
+    margin:40px auto;
+    padding:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.stat{
+    padding:30px;
+    text-align:center;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#666;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2rem;
+}
+
+.search-bar{
+    flex-direction:column;
+}
+}
+
+/* Hamburger */
+
+.hamburger{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    color:var(--primary);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.nav-content{
+    position:relative;
+}
+
+.hamburger{
+    display:block;
+}
+
+.nav-links{
+
+    display:none;
+
+    position:absolute;
+
+    top:70px;
+
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    flex-direction:column;
+
+    padding:15px;
+
+    animation:fade .3s;
+
+}
+
+.nav-links.active{
+
+    display:flex;
+
+}
+
+.nav-links button{
+
+    width:100%;
+
+    text-align:left;
+
+    padding:15px;
+
+    border-radius:10px;
+
+}
+
+.nav-links button:hover{
+
+    background:#eef7ff;
+
+}
+
+}
+</style></head>
+<body><nav class="navbar">
+    <div class="container nav-content">
+
+        <div class="logo">Lost & Found</div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div class="nav-links" id="navMenu">
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('search')">Search</button>
+            <button onclick="showPage('post')">Post</button>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('login')">Login</button>
+            <button onclick="showPage('register')">Register</button>
+        </div>
+
+    </div>
+</nav><!-- HOME --><section id="home" class="page active"><div class="hero">
+<div><h1>Lost & Found Platform</h1><p>
+ระบบแจ้งของหายและของที่พบ
+</p><div class="search-bar">
+<input type="text" placeholder="ค้นหาสิ่งของ">
+<button class="btn" onclick="showPage('search')">
+ค้นหา
+</button>
+</div></div>
+</div><div class="container section"><h2 class="section-title">หมวดหมู่</h2><div class="category-grid"><div class="glass category">🎒 กระเป๋า</div>
+<div class="glass category">💻 อุปกรณ์อิเล็กทรอนิกส์</div>
+<div class="glass category">🔑 กุญแจ</div>
+<div class="glass category">📄 บัตรและเอกสาร</div>
+<div class="glass category">💍 เครื่องประดับ</div>
+<div class="glass category">📚 อุปกรณ์การเรียน</div>
+<div class="glass category">📦 อื่นๆ</div></div></div><div class="container section"><h2 class="section-title">ของที่พบล่าสุด</h2><div id="latestCards" class="card-grid"></div></div><footer>
+© 2026 Lost & Found Platform
+</footer></section><!-- SEARCH --><section id="search" class="page"><div class="container section"><h2 class="section-title">ค้นหาของที่พบ</h2><div class="search-bar">
+<input type="text" placeholder="ค้นหา...">
+<select>
+<option>ทุกหมวดหมู่</option>
+<option>กระเป๋า</option>
+<option>อุปกรณ์อิเล็กทรอนิกส์</option>
+<option>กุญแจ</option>
+</select>
+</div><br><div id="searchCards" class="card-grid"></div></div></section><!-- POST --><section id="post" class="page"><div class="form-box glass"><h2>แจ้งของที่พบ</h2><br><div class="form-group">
+<input type="file">
+</div><div class="form-group">
+<input type="text" placeholder="ชื่อสิ่งของ">
+</div><div class="form-group">
+<select>
+<option>เลือกหมวดหมู่</option>
+<option>กระเป๋า</option>
+<option>อุปกรณ์อิเล็กทรอนิกส์</option>
+<option>กุญแจ</option>
+</select>
+</div><div class="form-group">
+<input type="text" placeholder="สถานที่พบ">
+</div><div class="form-group">
+<textarea placeholder="รายละเอียด"></textarea>
+</div><div class="form-group">
+<input type="text" placeholder="ข้อมูลติดต่อ">
+</div><button class="btn">บันทึกข้อมูล</button>
+
+</div></section><!-- DETAIL --><section id="detail" class="page"><div class="container section"><div class="glass" style="padding:30px"><img
+src="https://picsum.photos/1000/500"
+style="width:100%;border-radius:15px;"
+
+«»
+
+<br><br>
+
+<h2>กระเป๋าสีดำ</h2><p>หมวดหมู่ : กระเป๋า</p>
+<p>สถานที่พบ : อาคารเรียนรวม</p>
+<p>รายละเอียด : กระเป๋าสีดำยี่ห้อ Nike</p><br><h3>ข้อมูลติดต่อ</h3><p>099-999-9999</p></div></div></section><!-- LOGIN --><section id="login" class="page"><div class="form-box glass"><h2>เข้าสู่ระบบ</h2><br><input type="email" placeholder="Email"><br><br>
+
+<input type="password" placeholder="Password"><br><br>
+
+<button class="btn">
+Login
+</button></div></section><!-- REGISTER --><section id="register" class="page"><div class="form-box glass"><h2>สมัครสมาชิก</h2><br><input type="text" placeholder="ชื่อ"><br><br>
+
+<input type="email" placeholder="Email"><br><br>
+
+<input type="password" placeholder="Password"><br><br>
+
+<button class="btn">
+Register
+</button></div></section><!-- DASHBOARD --><section id="dashboard" class="page"><div class="container section"><h2 class="section-title">Dashboard</h2><div class="dashboard-grid"><div class="glass stat">
+<h1>12</h1>
+<p>ประกาศทั้งหมด</p>
+</div><div class="glass stat">
+<h1>5</h1>
+<p>กำลังดำเนินการ</p>
+</div><div class="glass stat">
+<h1>7</h1>
+<p>ส่งคืนสำเร็จ</p>
+</div></div></div></section><script>
+
+const items = [
+{
+title:"กระเป๋าสีดำ",
+category:"กระเป๋า",
+location:"อาคารเรียนรวม",
+image:"https://picsum.photos/400/250?1"
+},
+{
+title:"iPad Air",
+category:"อุปกรณ์อิเล็กทรอนิกส์",
+location:"ห้องสมุด",
+image:"https://picsum.photos/400/250?2"
+},
+{
+title:"กุญแจรถ",
+category:"กุญแจ",
+location:"ลานจอดรถ",
+image:"https://picsum.photos/400/250?3"
+}
+];
+
+function renderCards(id){
+
+const container=document.getElementById(id);
+
+container.innerHTML=items.map(item=>`
+<div class="glass card">
+
+<img src="${item.image}">
+
+<div class="card-content">
+
+<h3>${item.title}</h3>
+
+<p>${item.category}</p>
+
+<p>${item.location}</p>
+
+<br>
+
+<button class="btn"
+onclick="showPage('detail')">
+ดูรายละเอียด
+</button>
+
+</div>
+
+</div>
+`).join('');
+
+}
+
+function showPage(page){
+
+document
+.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document
+.getElementById(page)
+.classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+renderCards('latestCards');
+renderCards('searchCards');
+
+function showPage(page){
+
+    document
+        .querySelectorAll('.page')
+        .forEach(p=>p.classList.remove('active'));
+
+    document
+        .getElementById(page)
+        .classList.add('active');
+
+    document
+        .getElementById("navMenu")
+        .classList.remove("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+
+
+}
+
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+}
+
+</script></body>
+</html>
